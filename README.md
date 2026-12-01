@@ -1,51 +1,44 @@
-# GTM Skills for Claude
+# mindlyft-gtm-skills
 
-Three Claude agent skills for go-to-market work: writing outbound that gets replies, checking
-whether a "free" tool is really free, and validating and pricing an offer. Each skill is a single
-`SKILL.md` with frontmatter, so it works anywhere Claude skills are supported.
+Three Claude skills for the GTM jobs people rush.
 
-## Skills
+Writing a cold email that gets a reply. Checking whether a "free" tool is actually free. Working out what to sell and how to argue its price. Each skill is one `SKILL.md` with frontmatter, so it works anywhere Claude skills load. They draft and check. None of them sends, posts or touches your CRM.
 
-- **[cold-email-that-books](skills/cold-email-that-books/SKILL.md)**: reply-first B2B cold email and short sequences, built on triggers, deliverability basics and clear refusal rules.
-- **[free-claim-audit](skills/free-claim-audit/SKILL.md)**: a ten-failure-mode check, plus a one-command GitHub repo audit, for any "free" or "open-source" claim.
-- **[offer-validation-and-pricing](skills/offer-validation-and-pricing/SKILL.md)**: validate demand from competitor reviews and proof of payment, then match the price argument to the price point.
+## Quickstart
 
-## Install
+```bash
+npx skills add hrshitkunwar-tech/mindlyft-gtm-skills --skill cold-email-that-books
+```
 
-Clone the repo and copy the skill folders you want into your Claude skills directory:
+Or clone and copy the folders you want:
 
 ```bash
 git clone https://github.com/hrshitkunwar-tech/mindlyft-gtm-skills.git
 cp -r mindlyft-gtm-skills/skills/cold-email-that-books "$HOME/.claude/skills/"
 ```
 
-Or install a single skill with the `skills` CLI:
+Then ask your agent for a cold email to a named prospect. The skill loads on its own.
 
-```bash
-npx skills add hrshitkunwar-tech/mindlyft-gtm-skills/cold-email-that-books
-```
+## What's in it
 
-The `free-claim-audit` script needs
-`bash`, `curl` and `python3`; set `GITHUB_TOKEN` to raise GitHub API rate limits.
+- **[cold-email-that-books](skills/cold-email-that-books/SKILL.md)**: B2B cold email and short sequences built to earn one reply. Targets on fresh triggers, covers deliverability basics, and says which prospecting habits to refuse.
+- **[free-claim-audit](skills/free-claim-audit/SKILL.md)**: ten ways a "free" or "open-source" claim fails, plus `fca.sh OWNER/NAME`, a one-command check of a GitHub repo's identity, licence and README cost lines. Needs `bash`, `curl` and `python3`. Set `GITHUB_TOKEN` to raise rate limits.
+- **[offer-validation-and-pricing](skills/offer-validation-and-pricing/SKILL.md)**: check demand from competitor reviews and proof that someone already pays, then match the price argument to the price point.
 
-## License
+## What it won't do
 
-MIT. See [LICENSE](LICENSE).
+- **Send anything.** The cold email skill drafts. A person reviews and sends each email, and the skill says never to wire it to auto-send.
+- **Chase open rates.** Apple Mail Privacy Protection fakes opens. The skill measures replies and booked calls.
+- **Make up evidence.** The pricing skill wants real review quotes with sources. A complaint it cannot quote is one it made up, so re-run it with the reviews attached.
+- **Give legal advice.** free-claim-audit reads the licence file and flags risks. Before you redistribute or host something for others, ask a lawyer.
+- **Pick your price.** It tells you which argument fits a price point. The number is yours.
 
----
+## How it works
 
-### Production Deployment & Engineering Resources
-- **Commercial Engine:** [Mindlyft Service-as-a-Software](https://mindlyft.io)
-- **Live GTM Execution Engine:** [mindlyft.io/systems](https://mindlyft.io/systems)
-- **Interactive GTM Cost Calculator:** [mindlyft.io/tools/gtm-cost-calculator](https://mindlyft.io/tools/gtm-cost-calculator)
-- **Post-Call CRM Automation Blueprint:** [mindlyft.io/post-call-crm-automation](https://mindlyft.io/post-call-crm-automation)
-- **Stack Comparisons (Chorus vs Gong, Clay vs Instantly, Fireflies, Fathom):** [mindlyft.io/compare](https://mindlyft.io/compare)
-- **Shipped Customer Results:** [mindlyft.io/docs/customer-results](https://mindlyft.io/docs/customer-results)
-- **AI Agent Observability for GTM:** [mindlyft.io/blog/ai-agent-observability](https://mindlyft.io/blog/ai-agent-observability)
-- **HubSpot + Zendesk Integration Guide:** [mindlyft.io/blog/hubspot-zendesk-integration](https://mindlyft.io/blog/hubspot-zendesk-integration)
-- **Skill Packs:** [mindlyft.shop](https://mindlyft.shop)
+Your agent reads each skill's `name` and `description` and loads the body only when a task matches, so having all three installed costs almost nothing until one is needed. `fca.sh` calls the public GitHub API and raw file URLs, and nothing else.
 
-- **5-Day Post-Call & CRM Sync Build ($500 flat, Contra Escrow):** [Book Sprint on Contra](https://contra.com/s/RmWZoMo3-end-to-end-post-call-automation-and-crm-sync-engine?r=harshit_kunwar_m0yu7crm)
-- **30-Min Pipeline Teardown (₹1,999, Topmate):** [Book Live Session](https://topmate.io/harshit_kunwar/2370556)
-- **Full GTM Operator Skills Pack & Vault ($29–$59):** [Whop Storefront](https://whop.com/mindlyft-io/products/)
-- **GTM Engineering Services & Pricing:** [mindlyft.io/services](https://mindlyft.io/services) · [mindlyft.io/pricing](https://mindlyft.io/pricing)
+## Contributing
+
+Issues and pull requests are welcome. If a rule in a skill gave you a bad result, open an issue with the case that broke it. That is more useful than a new rule.
+
+MIT, see [LICENSE](LICENSE). Built at [Mindlyft](https://mindlyft.io). What we ship for customers is at [mindlyft.io/customers](https://mindlyft.io/customers).
