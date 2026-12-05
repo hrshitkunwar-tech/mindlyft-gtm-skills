@@ -1,0 +1,14 @@
+{
+  "name": "mindlyft-gtm-skills",
+  "displayName": "Mindlyft GTM Skills",
+  "version": "1.1.0",
+  "description": "Draft-only skills for go-to-market and customer-facing work: cold email, offer validation and pricing, free-claim audits, AI-writing structure edits, and post-call execution (commitment ledgers, recap emails, CRM updates, tickets, account pulse).",
+  "author": {
+    "name": "Mindlyft",
+    "url": "https://mindlyft.io/r/gh"
+  },
+  "homepage": "https://github.com/hrshitkunwar-tech/mindlyft-gtm-skills",
+  "repository": "https://github.com/hrshitkunwar-tech/mindlyft-gtm-skills",
+  "license": "MIT",
+  "keywords": ["gtm", "sales", "customer-success", "cold-email", "pricing", "crm", "call-notes", "writing"]
+}

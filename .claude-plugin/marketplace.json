@@ -1,0 +1,16 @@
+{
+  "name": "mindlyft-gtm-skills",
+  "description": "Draft-only Claude Code skills for go-to-market and customer-facing teams.",
+  "owner": {
+    "name": "Mindlyft",
+    "url": "https://mindlyft.io/r/gh"
+  },
+  "plugins": [
+    {
+      "name": "mindlyft-gtm-skills",
+      "source": "./",
+      "description": "Nine draft-only skills: cold email, offer validation and pricing, free-claim audits, AI-writing structure edits, commitment ledgers, recap emails, CRM updates, engineering tickets and pre-QBR account pulse.",
+      "category": "productivity"
+    }
+  ]
+}

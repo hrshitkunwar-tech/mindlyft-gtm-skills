@@ -1,15 +1,15 @@
 ---
 name: free-claim-audit
-description: Audit any "free", "open-source", "free forever" or "$0" claim about a tool, repo, model or website before adopting it, recommending it, or repeating the claim in your own content. A ten-failure-mode checklist plus a one-command GitHub repo audit (identity and renames, licence red flags, README cost and requirement lines, same-name copy check). Use when a post, video, tweet or colleague says a tool is free; when building a list of free tools; or when someone asks "is X actually free, open source, or OK to use commercially".
+description: Audit any "free", "open-source", "free forever" or "$0" claim about a tool, repo, model or website before adopting it, recommending it, or repeating the claim in your own content. A seventeen-failure-mode checklist plus a one-command GitHub repo audit (identity and renames, licence red flags, README cost and requirement lines, same-name copy check). Use when a post, video, tweet or colleague says a tool is free; when building a list of free tools; or when someone asks "is X actually free, open source, or OK to use commercially".
 ---
 
 # Free Claim Audit
 
 Social posts about "free" tools are marketing. The repository's own files, the licence text and the
 vendor's pricing page are the source of truth. A large share of "free" claims fail on inspection,
-usually in one of the ten ways below.
+usually in one of the seventeen ways below.
 
-## The ten ways "free" fails
+## The seventeen ways "free" fails
 
 | # | Failure | What it looks like | How to catch it |
 |---|---|---|---|
@@ -23,6 +23,13 @@ usually in one of the ten ways below.
 | 8 | **The "free tool" is the author's own email-gated funnel** | Several separately branded single-page tools that all share one owner, ask for marketing consent and end by selling one paid product | Visit each domain; read the footer, the consent checkbox and the after-submit call to action |
 | 9 | **A public framework renamed as a proprietary system** | "The N-step system" that turns out to be a well-known loop (OODA, PDCA, AIDA, Jobs-to-be-Done) with a filler step added, sold behind a consultation | Count the steps against known frameworks; a padding step like "repeat" is the tell |
 | 10 | **Provenance claims the project itself contradicts, or no pricing at all** | A news piece credits a project to reverse-engineering while the README says it was a clean-room implementation; a product announced as "now free" with no pricing page | Search the README for clean-room, provenance, "not affiliated"; request `/pricing` and record the HTTP status |
+| 11 | **The headline says one thing, the FAQ says another** | A credit or perk programme advertises "up to N months free"; its own FAQ gives a shorter period, releases credits in tranches, limits them to the vendor's own products or requires investor backing | Read the FAQ answers on amount, eligibility, release schedule and what the credits cover |
+| 12 | **The licence is fine, the platform terms are not** | A permissively licensed bot framework that drives a consumer messaging app through an unofficial client, so the account gets banned | For anything that automates a consumer platform, check official API versus unofficial client before calling it usable |
+| 13 | **The programme closed or changed after the post** | An accelerator that stopped investing, a residency that changed its audience, a fund whose cheque size on its own site differs from the post | Visit each programme's own homepage on the day you use the list; compare against an archived copy from before the post |
+| 14 | **A tool nobody can find** | A product named in several posts whose obvious domains belong to unrelated companies | If the exact product cannot be found on its own domain, do not recommend it |
+| 15 | **Free money behind a gate** | Startup credits that need a referral from an unpublished partner list, or that expire months after issue; equity investment described as "free money" | Read the application requirements and expiry terms; equity is never free |
+| 16 | **Three layers of "free", each with its own terms** | An app under a copyleft licence that bundles a default model under a non-commercial licence, plus a hosted tier that only runs on paid plans | Check the app licence, the bundled model or data licence and the hosted-tier pricing separately |
+| 17 | **The post contradicts its own pixels** | The caption claims a larger free allowance than the pricing card shown in the same video; a demo terminal prints a warning that undercuts the claim; an end card counts credits, not results | Read the screen before the caption; quote the vendor's own pricing page with the date checked |
 
 ## Procedure
 
@@ -69,6 +76,12 @@ usually in one of the ten ways below.
       self-host; runs on your own API key".
 - [ ] AGPL, non-commercial and territory-restricted licences are named wherever the tool is
       recommended.
+- [ ] Every programme, grant or fund was checked on its own site on the day of use, including
+      whether it is still open.
+- [ ] A "prediction" or "it called it" demo carries a chance baseline (one right pick out of five
+      published options is a one-in-five retrodiction).
+- [ ] A comment or quote relayed second-hand is not evidence. Record how many comments were
+      actually visible ("N of M") and check the claim on the vendor's page instead.
 
 ## Where results go
 
