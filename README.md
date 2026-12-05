@@ -73,3 +73,7 @@ Issues and pull requests are welcome. If a rule in a skill gave you a bad result
 MIT, see [LICENSE](LICENSE).
 
 Built by Mindlyft: https://mindlyft.io/r/gh
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The Mindlyft name and logo are not covered by the licence.
